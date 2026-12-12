@@ -1,0 +1,24 @@
+# Pubblica i file di freeware/ nella Release "freeware" (link della pagina Download del sito).
+name: Release freeware
+on:
+  push:
+    branches: [main]
+    paths: ["freeware/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crea o aggiorna la Release freeware
+        run: |
+          if ! gh release view freeware -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create freeware -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "ERIN Audio freeware" --notes "Plugin gratuiti ERIN Audio per macOS e Windows. Free ERIN Audio plugins for macOS and Windows."
+          fi
+          gh release upload freeware freeware/* -R "$GITHUB_REPOSITORY" --clobber
+          gh release view freeware -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name'
