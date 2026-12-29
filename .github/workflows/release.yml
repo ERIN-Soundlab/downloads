@@ -18,7 +18,7 @@ jobs:
         run: |
           if ! gh release view freeware -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create freeware -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "ERIN Audio freeware" --notes "Plugin gratuiti ERIN Audio per macOS e Windows. Free ERIN Audio plugins for macOS and Windows."
+              --title "ERIN Soundlab freeware" --notes "Plugin gratuiti ERIN Soundlab per macOS e Windows. Free ERIN Soundlab plugins for macOS and Windows."
           fi
           gh release upload freeware freeware/* -R "$GITHUB_REPOSITORY" --clobber
           gh release view freeware -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name'
